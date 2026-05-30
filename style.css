@@ -1,0 +1,321 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+  font-family:Arial,sans-serif;
+}
+
+:root{
+  --bg:#0f172a;
+  --text:white;
+  --card:#1e293b;
+  --primary:#38bdf8;
+}
+
+.light-mode{
+  --bg:#f5f5f5;
+  --text:#111;
+  --card:white;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:0.5s;
+}
+
+/* NAVBAR */
+
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 10%;
+}
+
+.logo{
+  color:var(--primary);
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:var(--text);
+}
+
+.nav-buttons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+#themeToggle{
+  background:none;
+  border:none;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.menu-btn{
+  display:none;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:120px 10%;
+  gap:40px;
+}
+
+.hero-text{
+  animation:slideLeft 1s ease;
+}
+
+.hero-text h1{
+  font-size:55px;
+}
+
+.hero-text span{
+  color:var(--primary);
+}
+
+.hero-text h3{
+  margin-top:10px;
+  color:var(--primary);
+}
+
+.hero-text p{
+  margin:20px 0;
+  line-height:1.7;
+}
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.btn{
+  padding:12px 22px;
+  background:var(--primary);
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-5px);
+}
+
+.hero-image img{
+  width:320px;
+  border-radius:20px;
+  animation:float 3s infinite ease-in-out;
+}
+
+/* SECTION */
+
+.section{
+  padding:100px 10%;
+  text-align:center;
+}
+
+.section h2{
+  color:var(--primary);
+  margin-bottom:40px;
+}
+
+.card{
+  background:var(--card);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+}
+
+/* SKILLS */
+
+.skills-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+.skill{
+  background:var(--card);
+  padding:15px 25px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.skill:hover{
+  transform:scale(1.1);
+}
+
+/* PROJECTS */
+
+.projects-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.project-card{
+  background:var(--card);
+  padding:25px;
+  border-radius:20px;
+  transition:0.3s;
+}
+
+.project-card:hover{
+  transform:translateY(-10px);
+}
+
+.project-buttons{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+/* CONTACT */
+
+form{
+  width:60%;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+}
+
+form input,
+form textarea{
+  margin:10px 0;
+  padding:15px;
+  border:none;
+  border-radius:10px;
+}
+
+form button{
+  padding:15px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:30px;
+}
+
+.footer-social{
+  margin-top:15px;
+}
+
+.footer-social a{
+  color:var(--primary);
+  font-size:25px;
+  margin:0 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+@keyframes slideLeft{
+  from{
+    transform:translateX(-50px);
+    opacity:0;
+  }
+
+  to{
+    transform:translateX(0);
+    opacity:1;
+  }
+}
+
+/* RESPONSIVE */
+
+
+ /* ==========================
+   RESUME SECTION
+   ========================== */
+
+#resume{
+    padding:100px 10%;
+}
+
+#resume .card{
+    width:80%;
+    max-width:800px;
+    margin:0 auto;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    background:var(--card);
+}
+
+#resume h2{
+    font-size:2.5rem;
+    margin-bottom:30px;
+}
+
+#resume p{
+    font-size:1.1rem;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+#resume .btn{
+    display:inline-block;
+    padding:15px 30px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s ease;
+}
+
+#resume .btn:hover{
+    transform:translateY(-5px);
+}
